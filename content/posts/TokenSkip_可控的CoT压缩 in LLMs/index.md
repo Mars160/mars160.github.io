@@ -2,11 +2,9 @@
 title: "TokenSkip:可控的CoT压缩 in LLMs"
 date: 2025-09-02T07:21:38+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
 ---
 

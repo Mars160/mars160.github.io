@@ -2,12 +2,12 @@
 title: "Thinkless: LLM Learns When to Think"
 date: 2025-09-02T07:22:19+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
+  - 推理早停
+  - 自适应思考
 ---
 
 ## Thinkless: LLM Learns When to Think

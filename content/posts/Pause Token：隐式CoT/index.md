@@ -2,12 +2,11 @@
 title: "Pause Token：隐式CoT"
 date: 2025-09-02T07:21:55+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
+  - 隐式推理
 ---
 
 ## Pause Token：隐式 CoT

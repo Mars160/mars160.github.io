@@ -1,0 +1,24 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 2
+title = "Mars160 · Latent Space"
+
+[params]
+displayName = "EN"
+isoCode = "en"
+rtl = false
+dateFormat = "2 Jan 2006"
+description = "Xinyun Wang's blog on long video understanding, efficient LLM inference, and paper notes."
+
+[params.author]
+name = "Xinyun Wang"
+image = "logo.jpg"
+headline = "PhD Student in Computer Science @ ECNU"
+bio = "PhD student at the Shanghai Institute of AI for Education, East China Normal University, working on long video understanding and efficient model inference."
+links = [
+  { github = "https://github.com/Mars160" },
+  { email = "mailto:51264108008@stu.ecnu.edu.cn" },
+  { google-scholar = "https://scholar.google.com/citations?user=dba4TnUAAAAJ" },
+  { rss = "/en/index.xml" },
+]

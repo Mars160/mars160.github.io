@@ -2,12 +2,10 @@
 title: "LCIRC: 长文档循环压缩方法 （LLM Training Free）"
 date: 2025-09-02T07:22:00+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
-  - CoT压缩
+  - 高效推理
+  - 长上下文
 ---
 
 {{< katex >}}

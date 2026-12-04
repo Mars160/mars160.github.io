@@ -2,11 +2,9 @@
 title: "SlowFast采样加速DLM"
 date: 2025-11-07T15:55:08+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 扩散语言模型
 ---
 
 ## SlowFast 采样加速 DLM

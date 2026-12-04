@@ -2,11 +2,9 @@
 title: "面向模型推理思考优化的Test time scaling"
 date: 2025-09-02T07:21:53+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
 ---
 

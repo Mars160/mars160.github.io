@@ -1,5 +1,5 @@
 baseURL = 'https://mars160.github.io/'
-languageCode = 'zh-cn'
+locale = 'zh-cn'
 title = '某位老王的小窝'
 hasCJKLanguage = true
 

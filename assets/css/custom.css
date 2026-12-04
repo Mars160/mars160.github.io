@@ -1,0 +1,16 @@
+/* Keep the dropdown's hover area connected to its trigger. */
+.category-menu {
+  padding-block-start: 0.5rem;
+}
+
+.category-menu-panel {
+  background-color: rgba(var(--color-neutral), 0.88);
+  border: 1px solid rgba(var(--color-neutral-200), 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.dark .category-menu-panel {
+  background-color: rgba(var(--color-neutral-800), 0.9);
+  border-color: rgba(var(--color-neutral-700), 0.85);
+}

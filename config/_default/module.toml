@@ -1,0 +1,18 @@
+# 中文站使用 content/；英文站使用 content_en/，并共享 content/posts 下的中文文章
+[[mounts]]
+source = "content"
+target = "content"
+[mounts.sites.matrix]
+languages = ["zh-cn"]
+
+[[mounts]]
+source = "content_en"
+target = "content"
+[mounts.sites.matrix]
+languages = ["en"]
+
+[[mounts]]
+source = "content/posts"
+target = "content/posts"
+[mounts.sites.matrix]
+languages = ["en"]

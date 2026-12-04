@@ -2,14 +2,10 @@
 title: "DiffuSpec：解锁DLM做投机采样"
 date: 2025-10-10T13:11:36+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
-  - Diffusion
-  - dLLM
-  - Spec
+  - 扩散语言模型
+  - 投机解码
 ---
 
 {{< katex >}}

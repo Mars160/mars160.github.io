@@ -2,14 +2,11 @@
 title: "后端部署第二步：本地到公网——如何使用 Nginx 发布 FastAPI 服务"
 date: 2025-09-05T18:40:15+08:00
 categories:
-  - 开发
-  - 运维
+  - 工程实践
 tags:
-  - FastAPI
+  - 部署
   - Nginx
-  - 部署 
-  - Python后端 
-  - Web服务配置
+  - FastAPI
 ---
 
 ## 后端部署第二步：本地到公网——如何使用 Nginx 发布 FastAPI 服务

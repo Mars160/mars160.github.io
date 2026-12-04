@@ -2,13 +2,10 @@
 title: "Prophet：Diffusion模型基于置信度的Decoding早停"
 date: 2025-10-10T15:58:42+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
-  - Diffusion
-  - dLLM
+  - 扩散语言模型
+  - 推理早停
 ---
 
 {{< katex >}}

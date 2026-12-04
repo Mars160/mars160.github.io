@@ -2,12 +2,11 @@
 title: "LightThinker: 每个想法压缩成两个token"
 date: 2025-09-02T07:21:35+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
+  - 隐式推理
 ---
 
 ## LightThinker: 每个想法压缩成两个 token

@@ -2,11 +2,9 @@
 title: "ASC：CoT压缩的激活引导 Training free"
 date: 2025-09-02T07:22:41+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
+  - 高效推理
   - CoT压缩
 ---
 

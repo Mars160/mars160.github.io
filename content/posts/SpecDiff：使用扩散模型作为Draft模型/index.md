@@ -2,14 +2,10 @@
 title: "SpecDiff：使用扩散模型作为Draft模型"
 date: 2025-10-10T15:57:40+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
-  - Diffusion
-  - dLLM
-  - Spec
+  - 扩散语言模型
+  - 投机解码
 ---
 
 {{< katex >}}

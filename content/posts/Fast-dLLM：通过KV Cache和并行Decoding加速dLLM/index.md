@@ -2,13 +2,9 @@
 title: "Fast-dLLM：通过KV Cache和并行Decoding加速dLLM"
 date: 2025-09-05T02:24:01+08:00
 categories:
-  - 算法
-  - 论文
+  - 论文笔记
 tags:
-  - 论文
-  - 算法
-  - Diffusion
-  - dLLM
+  - 扩散语言模型
 ---
 
 {{< katex >}}
