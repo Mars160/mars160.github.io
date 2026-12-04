@@ -103,3 +103,45 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+  publish-mirror:
+    name: Publish deployed files for the blog mirror
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download the artifact deployed to Pages
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages-artifact
+      - name: Publish a snapshot on pages-mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/pages-mirror
+          snapshot=$(mktemp -d)
+          tar --extract --file "$RUNNER_TEMP/pages-artifact/artifact.tar" \
+            --directory "$snapshot" --no-same-owner --no-same-permissions
+          cd "$snapshot"
+          test -s index.html
+          git init -q
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git add --force --all
+          tree=$(git write-tree)
+          current=$(git ls-remote origin "$ref" | cut -f1)
+          if [[ -n "$current" ]]; then
+            published_tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$current" --jq .tree.sha)
+            if [[ "$published_tree" == "$tree" ]]; then
+              echo 'Published files are unchanged.'
+              exit 0
+            fi
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # A single parentless snapshot keeps the mirror branch from accumulating history.
+          commit=$(git commit-tree "$tree" -m "GitHub Pages deployment from $GITHUB_SHA")
+          gh auth setup-git --hostname github.com
+          git push --force-with-lease="$ref:$current" origin "$commit:$ref"
