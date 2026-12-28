@@ -1,0 +1,22 @@
+{
+  "name": "hugo-papers",
+  "version": "1.1.2",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "esbuild src/main.js --bundle --platform=node --target=node18 --external:obsidian --external:electron --format=cjs --outfile=dist/main.js && cp manifest.json dist/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "diff": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-math": "^3.0.0",
+    "micromark-extension-math": "^3.1.0",
+    "yaml": "^2.9.1"
+  }
+}
