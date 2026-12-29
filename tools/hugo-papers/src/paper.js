@@ -65,11 +65,17 @@ export async function convert(body, readImage, resolveNote) {
   visit(tree);
   const overlaps = (a, b) => protectedRanges.some(([x, y]) => a < y && b > x);
   const local = (url) => !/^(?:https?:|mailto:|#|\/\/)/i.test(url);
-  async function image(url, alt = '') {
+  // Wiki embeds and Markdown images are collected in separate passes.
+  let firstImage, firstOffset = Infinity;
+  async function image(offset, url, alt = '') {
     const { data, ext } = await readImage(url);
     if (!/^(?:png|jpe?g|webp|gif|avif)$/i.test(ext)) throw Error(`不支持的图片类型：${url}`);
     const dest = `images/${hash(data).slice(0, 24)}.${ext.toLowerCase()}`;
     images.set(dest, data);
+    if (offset < firstOffset) {
+      firstImage = dest;
+      firstOffset = offset;
+    }
     return `![${(alt || '').replace(/[\[\]\n]/g, '')}](${dest})`;
   }
   function note(url, label) {
@@ -86,7 +92,7 @@ export async function convert(body, readImage, resolveNote) {
     let value = '';
     if (m[1]) {
       const [url, label] = m[1].split('|');
-      value = m[0][0] === '!' ? await image(url, label) : note(url, label || path.basename(url, '.md'));
+      value = m[0][0] === '!' ? await image(a, url, label) : note(url, label || path.basename(url, '.md'));
     }
     protectedRanges.push([a, b]);
     edits.push([a, b, value]);
@@ -95,7 +101,7 @@ export async function convert(body, readImage, resolveNote) {
     if (n.type === 'heading' && n.depth < 6 && body[a] === '#' && !overlaps(a, a + 1))
       edits.push([a, a, '#']);
     if (overlaps(a, b)) continue;
-    if (n.type === 'image' && local(n.url)) edits.push([a, b, await image(n.url, n.alt)]);
+    if (n.type === 'image' && local(n.url)) edits.push([a, b, await image(a, n.url, n.alt)]);
     if (n.type === 'link' && local(n.url)) {
       if (!/\.md(?:#|$)/i.test(n.url)) throw Error(`请检查本地链接：${n.url}`);
       edits.push([a, b, note(n.url, n.children.map((c) => c.value || '').join(''))]);
@@ -108,9 +114,9 @@ export async function convert(body, readImage, resolveNote) {
     body.replace(/```[\s\S]*?```|`[^`\n]+`/g, '').match(/%%|!\[\[|(?:\.\.\/)+7_Assets\/|\battachments\//)
   )
     throw Error('有未转换的附件路径或未闭合的 %% 注释，请检查正文');
-  return { body: body.trim(), images };
+  return { body: body.trim(), images, firstImage };
 }
-export function render(p, old, body, preview) {
+export function render(p, old, body, preview, firstImage) {
   const previous = old && split(old).meta;
   if (old && !previous.title) throw Error('已有文章不是支持的 YAML 格式');
   const meta = previous || {
@@ -119,6 +125,7 @@ export function render(p, old, body, preview) {
     categories: ['论文笔记'],
     tags: Array.isArray(p.meta.tags) ? p.meta.tags : [],
   };
+  if (!previous && firstImage) meta.featureimage = firstImage;
   if (preview) Object.assign(meta, { url: '/paper-preview/', aliases: [], draft: false });
   return `---\n${stringify(meta, { lineWidth: 0 })}---\n\n{{< katex >}}\n\n${body}\n`;
 }

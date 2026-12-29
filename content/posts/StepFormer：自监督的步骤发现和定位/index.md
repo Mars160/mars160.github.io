@@ -1,6 +1,7 @@
 ---
 title: StepFormer：自监督的步骤发现和定位
 date: 2026-12-28T09:17:22.167Z
+featureimage: images/a34f5dce83855fd5fb8f294d.png
 categories:
   - 论文笔记
 tags:

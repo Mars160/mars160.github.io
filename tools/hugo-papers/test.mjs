@@ -27,6 +27,15 @@ test('Markdown and wiki images share one asset; preserve math, code and external
   assert.ok(body.includes('https://example.org'));
   assert.ok(!render(p, null, body, false).includes('reference'));
 });
+test('new posts use the first local image in document order; existing covers are preserved', async () => {
+  const { firstImage, body } = await convert('![](https://example.org/a.png)\n![](first.png)\n![[later.png]]',
+    async url => ({data: Buffer.from(url), ext: 'png'}), () => null);
+  assert.equal(firstImage, `images/${hash('first.png').slice(0, 24)}.png`);
+  assert.equal(split(render(p, null, body, false, firstImage)).meta.featureimage, firstImage);
+  const old = '---\ntitle: Paper\nfeatureimage: custom.jpg\n---\nPrevious';
+  assert.equal(split(render(p, old, body, false, firstImage)).meta.featureimage, 'custom.jpg');
+  assert.equal(split(render(p, null, 'text', false)).meta.featureimage, undefined);
+});
 test('broken attachments and unsafe folders are rejected', async () => {
   await assert.rejects(convert('text attachments/a.png)', read, () => null));
   for (const folder of ['..', '../bad', '/tmp', 'a/b', 'a\\b', '.git'])

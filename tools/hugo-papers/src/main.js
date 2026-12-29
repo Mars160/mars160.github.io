@@ -3,7 +3,7 @@ import { shell } from 'electron';
 import path from 'node:path';
 import os from 'node:os';
 import { createPatch } from 'diff';
-import { paper, convert, hash, render } from './paper.js';
+import { paper, convert, hash, render, split } from './paper.js';
 import { apply, catalog, target, stat } from './blog.js';
 import { preview } from './preview.js';
 
@@ -223,8 +223,18 @@ export default class HugoPapers extends Plugin {
           const folder = records.find((r) => r.source === source)?.folder;
           return entries.find((e) => e.folder === folder)?.folder;
         };
-        const { body, images } = await convert(p.body, readImage, resolveNote);
-        const text = render(p, dest.old, body, local);
+        const { body, images, firstImage } = await convert(p.body, readImage, resolveNote);
+        let cover = firstImage;
+        if (local) {
+          // Reuse an explicit cover if it is among the preview's local assets.
+          // An ambiguous blog match must not block a standalone preview.
+          let existing;
+          try { existing = target(p, entries, records).old; } catch { /* preview only */ }
+          const meta = existing && split(existing).meta;
+          const custom = meta?.featureimage || meta?.featureImage;
+          if (images.has(custom)) cover = custom;
+        }
+        const text = render(p, dest.old, body, local, cover);
         if (local) {
           this.stop();
           this.server = await preview(root, hugo, { text, images });
